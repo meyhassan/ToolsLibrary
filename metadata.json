@@ -1,0 +1,6 @@
+{
+  "name": "ToolsLibrary",
+  "description": "Free, privacy-first, open-source browser tools for PDFs, images, text, code, and calculations. Every file stays on your device.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
