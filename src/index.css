@@ -1,0 +1,141 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@import "@fontsource/manrope/400.css";
+@import "@fontsource/manrope/600.css";
+@import "@fontsource/manrope/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/500.css";
+@import "@fontsource/dm-sans/600.css";
+@import "@fontsource/instrument-serif/400.css";
+@import "@fontsource/instrument-serif/400-italic.css";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/jetbrains-mono/500.css";
+
+@theme {
+  --color-ivory: #f7f5ef;
+  --color-paper: #ffffff;
+  --color-stone-soft: #e8e5dd;
+  --color-stone-line: #d7d2c7;
+  --color-ink: #202321;
+  --color-graphite: #444a46;
+  --color-muted: #666c63;
+  --color-olive: #747a62;
+  --color-vermilion: #d95738;
+  --color-vermilion-hover: #c1482b;
+  --color-night: #161817;
+  --color-night-surface: #1e211f;
+  --color-night-raised: #262a27;
+  --color-night-line: #323733;
+
+  --font-display: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  html.dark {
+    background-color: var(--color-night);
+    color: #f3f1eb;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-x: clip;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    overflow-wrap: break-word;
+  }
+
+  /* Prevent unwanted iOS Safari auto-zoom when focusing form fields on small screens */
+  @media (max-width: 639px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]),
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+}
+
+.safe-px {
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+}
+
+.safe-pt {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.safe-pb {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .header-surface {
+    background-color: var(--color-ivory) !important;
+  }
+  .dark .header-surface {
+    background-color: var(--color-night) !important;
+  }
+}
+
+.swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(32, 35, 33, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(32, 35, 33, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.dark .swiss-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(247, 245, 239, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 245, 239, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

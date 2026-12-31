@@ -1,0 +1,106 @@
+import type { ToolDefinition, ToolCategoryId } from './categories';
+
+function mk(
+  partial: Omit<ToolDefinition, 'description' | 'instructions' | 'faqs' | 'engineLabel' | 'licenseNote'> &
+    Partial<Pick<ToolDefinition, 'description' | 'instructions' | 'faqs' | 'engineLabel' | 'licenseNote'>>
+): ToolDefinition {
+  const engines: Partial<Record<ToolCategoryId, string>> = {
+    video: 'HTML5 Video, Canvas, MediaRecorder & gifenc (MIT)',
+    audio: 'Web Audio API & MediaRecorder (local)',
+    ocr: 'Tesseract.js (Apache-2.0) & Canvas (local)',
+    'ai-local': 'Deterministic local TypeScript (no LLM)',
+    security: 'Native Web Crypto API & Canvas (local)',
+  };
+  const licenses: Partial<Record<ToolCategoryId, string>> = {
+    video: 'Native API / MIT',
+    audio: 'Native browser API',
+    ocr: 'Apache-2.0 / Native API',
+    'ai-local': 'MIT / Native TS',
+    security: 'Native Web Crypto API',
+  };
+  return {
+    ...partial,
+    description:
+      partial.description ??
+      `${partial.shortDesc} Runs 100% locally in your browser with zero uploads, no account required, and zero paid APIs.`,
+    engineLabel: partial.engineLabel ?? engines[partial.category] ?? 'Browser-native (local)',
+    licenseNote: partial.licenseNote ?? licenses[partial.category] ?? 'MIT / Native API',
+    instructions:
+      partial.instructions ??
+      [
+        partial.acceptsFiles
+          ? 'Select or drop your local media/document file into the workspace.'
+          : 'Enter your input or adjust the settings shown above.',
+        'Run the local browser processing tool and review progress.',
+        'Preview and download the finished output directly to your device.',
+      ],
+    faqs:
+      partial.faqs ??
+      [
+        {
+          question: `Are files uploaded during ${partial.name}?`,
+          answer: 'No. Processing executes entirely inside your browser memory using open-source code and native browser APIs.',
+        },
+        {
+          question: 'Is there any per-file or subscription cost?',
+          answer: 'No. Every tool on ToolsLibrary is free with zero API keys or usage caps.',
+        },
+      ],
+  };
+}
+
+export const TOOLS_BATCH_4: ToolDefinition[] = [
+  // ========== VIDEO TOOLS (12) ==========
+  mk({ id: 'video-compressor', slug: 'video-compressor', name: 'Video Compressor', shortDesc: 'Re-encode video locally to compact WebM using Canvas + MediaRecorder with configurable bitrate and scale.', category: 'video', keywords: ['compress video', 'shrink', 'webm', 'bitrate'], acceptsFiles: true, maxRecommendedSizeMB: 120, popular: true, recent: true, related: ['video-resizer', 'video-trimmer', 'video-to-gif', 'video-metadata-viewer'] }),
+  mk({ id: 'video-trimmer', slug: 'video-trimmer', name: 'Video Trimmer', shortDesc: 'Cut a selected start-to-end clip from a local video and export as WebM without uploading.', category: 'video', keywords: ['trim video', 'cut clip', 'shorten'], acceptsFiles: true, maxRecommendedSizeMB: 120, popular: true, recent: true, related: ['video-compressor', 'video-merger', 'video-muter', 'video-to-audio'] }),
+  mk({ id: 'video-merger', slug: 'video-merger', name: 'Video Merger', shortDesc: 'Combine two or more short browser-playable clips sequentially into one WebM recording locally.', category: 'video', keywords: ['merge video', 'join clips', 'combine'], acceptsFiles: true, batchSupported: true, maxRecommendedSizeMB: 100, recent: true, related: ['video-trimmer', 'video-compressor', 'audio-merger', 'video-metadata-viewer'] }),
+  mk({ id: 'video-resizer', slug: 'video-resizer', name: 'Video Resizer', shortDesc: 'Scale video dimensions (e.g. 1280×720, 720×1280, 50%) locally using Canvas + MediaRecorder.', category: 'video', keywords: ['resize video', 'resolution', '720p', 'scale'], acceptsFiles: true, maxRecommendedSizeMB: 120, recent: true, related: ['video-cropper', 'video-compressor', 'social-image-dimensions', 'video-rotator'] }),
+  mk({ id: 'video-cropper', slug: 'video-cropper', name: 'Video Cropper', shortDesc: 'Crop video frames to 1:1, 16:9, 9:16, or custom percentage edges and export locally as WebM.', category: 'video', keywords: ['crop video', 'aspect ratio', '9:16', 'square'], acceptsFiles: true, maxRecommendedSizeMB: 120, recent: true, related: ['video-resizer', 'video-rotator', 'video-compressor', 'image-cropper'] }),
+  mk({ id: 'video-to-gif', slug: 'video-to-gif', name: 'Video to GIF Converter', shortDesc: 'Convert short video clips into animated GIF files locally using gifenc (MIT license).', category: 'video', keywords: ['video to gif', 'animated gif', 'clip'], acceptsFiles: true, maxRecommendedSizeMB: 80, popular: true, recent: true, related: ['video-frame-extractor', 'video-trimmer', 'video-resizer', 'image-compressor'] }),
+  mk({ id: 'video-to-audio', slug: 'video-to-audio', name: 'Video to Audio Extractor', shortDesc: 'Extract the audio track from any browser-supported video file into downloadable lossless WAV.', category: 'video', keywords: ['extract audio', 'video to wav', 'audio track'], acceptsFiles: true, maxRecommendedSizeMB: 150, popular: true, recent: true, related: ['audio-extractor', 'wav-converter', 'audio-cutter', 'video-muter'] }),
+  mk({ id: 'video-frame-extractor', slug: 'video-frame-extractor', name: 'Video Frame Extractor', shortDesc: 'Scrub to any timestamp or sample frames automatically and download crisp PNG/JPG stills.', category: 'video', keywords: ['frame extractor', 'screenshot video', 'still'], acceptsFiles: true, maxRecommendedSizeMB: 150, recent: true, related: ['video-to-gif', 'image-compressor', 'youtube-thumbnail-preview', 'video-metadata-viewer'] }),
+  mk({ id: 'video-speed-changer', slug: 'video-speed-changer', name: 'Video Speed Changer', shortDesc: 'Re-record a clip at 0.5x, 1.25x, 1.5x, or 2x playback speed locally inside your browser.', category: 'video', keywords: ['video speed', 'slow motion', 'fast forward'], acceptsFiles: true, maxRecommendedSizeMB: 120, recent: true, related: ['audio-speed-changer', 'video-trimmer', 'video-to-gif', 'video-muter'] }),
+  mk({ id: 'video-muter', slug: 'video-muter', name: 'Video Muter', shortDesc: 'Strip audio tracks locally by re-encoding video frames without audio into a silent WebM file.', category: 'video', keywords: ['mute video', 'remove audio', 'silent'], acceptsFiles: true, maxRecommendedSizeMB: 120, recent: true, related: ['video-to-audio', 'video-trimmer', 'video-compressor', 'video-rotator'] }),
+  mk({ id: 'video-rotator', slug: 'video-rotator', name: 'Video Rotation Tool', shortDesc: 'Rotate sideways phone clips by 90°, 180°, or 270° locally using Canvas transforms.', category: 'video', keywords: ['rotate video', 'orientation', '90', 'flip'], acceptsFiles: true, maxRecommendedSizeMB: 120, recent: true, related: ['video-cropper', 'video-resizer', 'video-compressor', 'rotate-pdf'] }),
+  mk({ id: 'video-metadata-viewer', slug: 'video-metadata-viewer', name: 'Video Metadata Viewer', shortDesc: 'Inspect container type, file size, resolution, aspect ratio, duration, and codec playback support.', category: 'video', keywords: ['video info', 'resolution', 'duration', 'metadata'], acceptsFiles: true, maxRecommendedSizeMB: 500, recent: true, related: ['audio-metadata-viewer', 'video-compressor', 'video-resizer', 'vtt-to-srt'] }),
+
+  // ========== AUDIO TOOLS (10; excludes LGPL lamejs MP3 encoder honestly) ==========
+  mk({ id: 'audio-cutter', slug: 'audio-cutter', name: 'Audio Cutter / Trimmer', shortDesc: 'Trim any browser-playable audio file to exact start/end seconds and export lossless WAV.', category: 'audio', keywords: ['cut audio', 'trim', 'clip', 'wav'], acceptsFiles: true, maxRecommendedSizeMB: 100, popular: true, recent: true, related: ['audio-merger', 'wav-converter', 'audio-waveform-generator', 'audio-silence-detector'] }),
+  mk({ id: 'audio-merger', slug: 'audio-merger', name: 'Audio Merger', shortDesc: 'Join two or more audio tracks sequentially using Web Audio API and download one WAV file.', category: 'audio', keywords: ['merge audio', 'join tracks', 'combine'], acceptsFiles: true, batchSupported: true, maxRecommendedSizeMB: 100, recent: true, related: ['audio-cutter', 'wav-converter', 'audio-volume-changer', 'video-merger'] }),
+  mk({ id: 'wav-converter', slug: 'wav-converter', name: 'Audio to WAV Converter', shortDesc: 'Convert MP3, OGG, M4A, WebM, or FLAC (browser-decoded) into clean uncompressed PCM WAV.', category: 'audio', keywords: ['wav', 'convert audio', 'pcm', 'audio converter'], acceptsFiles: true, maxRecommendedSizeMB: 100, popular: true, recent: true, related: ['audio-cutter', 'audio-extractor', 'audio-volume-changer', 'video-to-audio'] }),
+  mk({ id: 'audio-volume-changer', slug: 'audio-volume-changer', name: 'Audio Volume Changer', shortDesc: 'Boost or attenuate audio gain (10%–300%) or peak-normalize locally and export WAV.', category: 'audio', keywords: ['volume', 'loudness', 'normalize', 'gain'], acceptsFiles: true, maxRecommendedSizeMB: 100, recent: true, related: ['audio-speed-changer', 'wav-converter', 'audio-cutter', 'audio-silence-detector'] }),
+  mk({ id: 'audio-speed-changer', slug: 'audio-speed-changer', name: 'Audio Speed Changer', shortDesc: 'Resample audio tempo/speed between 0.5x and 2.5x using OfflineAudioContext and save WAV.', category: 'audio', keywords: ['audio speed', 'tempo', 'fast', 'slow'], acceptsFiles: true, maxRecommendedSizeMB: 100, recent: true, related: ['video-speed-changer', 'audio-volume-changer', 'audio-cutter', 'wav-converter'] }),
+  mk({ id: 'audio-recorder', slug: 'audio-recorder', name: 'Audio Recorder', shortDesc: 'Record voice notes straight from your microphone using MediaRecorder with instant playback & download.', category: 'audio', keywords: ['record', 'microphone', 'voice', 'recorder'], popular: true, recent: true, related: ['wav-converter', 'audio-cutter', 'audio-waveform-generator', 'audio-silence-detector'] }),
+  mk({ id: 'audio-metadata-viewer', slug: 'audio-metadata-viewer', name: 'Audio Metadata Viewer', shortDesc: 'Inspect audio duration, sample rate, channel count, MIME type, bit depth estimate, and file size.', category: 'audio', keywords: ['audio metadata', 'sample rate', 'channels', 'info'], acceptsFiles: true, maxRecommendedSizeMB: 200, recent: true, related: ['video-metadata-viewer', 'audio-waveform-generator', 'wav-converter', 'audio-silence-detector'] }),
+  mk({ id: 'audio-extractor', slug: 'audio-extractor', name: 'Audio Extractor (from Video)', shortDesc: 'Decode audio tracks directly from local MP4/WebM/MOV files into clean WAV downloads.', category: 'audio', keywords: ['extract audio', 'demux', 'wav', 'video'], acceptsFiles: true, maxRecommendedSizeMB: 150, recent: true, related: ['video-to-audio', 'wav-converter', 'audio-cutter', 'video-muter'] }),
+  mk({ id: 'audio-waveform-generator', slug: 'audio-waveform-generator', name: 'Audio Waveform Generator', shortDesc: 'Render crisp customizable SVG/PNG waveform illustrations from any local audio file.', category: 'audio', keywords: ['waveform', 'visualizer', 'png', 'svg', 'audio'], acceptsFiles: true, maxRecommendedSizeMB: 100, recent: true, related: ['audio-silence-detector', 'audio-metadata-viewer', 'audio-cutter', 'image-converter'] }),
+  mk({ id: 'audio-silence-detector', slug: 'audio-silence-detector', name: 'Audio Silence Detector', shortDesc: 'Scan tracks locally for silent intervals above a chosen dB threshold and minimum duration.', category: 'audio', keywords: ['silence', 'detect', 'podcast', 'audio'], acceptsFiles: true, maxRecommendedSizeMB: 100, recent: true, related: ['audio-cutter', 'audio-waveform-generator', 'audio-volume-changer', 'audio-metadata-viewer'] }),
+
+  // ========== SECURITY & PRIVACY TOOLS (8; skips existing password-generator, hash-generator, uuid, base64, image-metadata-viewer) ==========
+  mk({ id: 'password-strength-checker', slug: 'password-strength-checker', name: 'Password Strength Checker', shortDesc: 'Estimate entropy bits, length, character diversity, and common pattern risks locally (not a security guarantee).', category: 'security', keywords: ['password strength', 'entropy', 'security', 'check'], popular: true, recent: true, related: ['password-generator', 'random-token-generator', 'sha256-hash-generator', 'http-header-builder'] }),
+  mk({ id: 'sha256-hash-generator', slug: 'sha256-hash-generator', name: 'SHA-256 Hash Generator', shortDesc: 'Compute tamper-evident SHA-256 digests via native Web Crypto API (hashing is one-way, not encryption).', category: 'security', keywords: ['sha256', 'hash', 'checksum', 'digest'], recent: true, related: ['sha384-hash-generator', 'sha512-hash-generator', 'file-hash-calculator', 'hash-generator'] }),
+  mk({ id: 'sha384-hash-generator', slug: 'sha384-hash-generator', name: 'SHA-384 Hash Generator', shortDesc: 'Generate SHA-384 hex digests locally using browser-native crypto.subtle.digest().', category: 'security', keywords: ['sha384', 'hash', 'sri', 'digest'], recent: true, related: ['sha256-hash-generator', 'sha512-hash-generator', 'file-hash-calculator', 'hash-generator'] }),
+  mk({ id: 'sha512-hash-generator', slug: 'sha512-hash-generator', name: 'SHA-512 Hash Generator', shortDesc: 'Generate 512-bit SHA-512 cryptographic digests locally with zero server transmission.', category: 'security', keywords: ['sha512', 'hash', 'checksum', 'digest'], recent: true, related: ['sha256-hash-generator', 'sha384-hash-generator', 'file-hash-calculator', 'hash-generator'] }),
+  mk({ id: 'file-hash-calculator', slug: 'file-hash-calculator', name: 'File Hash Calculator', shortDesc: 'Verify downloads locally by computing SHA-256/384/512 checksums on any local file.', category: 'security', keywords: ['file hash', 'checksum', 'verify', 'sha256'], acceptsFiles: true, maxRecommendedSizeMB: 150, popular: true, recent: true, related: ['sha256-hash-generator', 'sha512-hash-generator', 'hash-generator', 'exif-remover'] }),
+  mk({ id: 'random-token-generator', slug: 'random-token-generator', name: 'Random Token Generator', shortDesc: 'Generate cryptographically secure hex, base64url, or alphanumeric API/session tokens locally.', category: 'security', keywords: ['token', 'secret', 'api key', 'crypto'], recent: true, related: ['password-generator', 'uuid-generator', 'secure-random-number', 'password-strength-checker'] }),
+  mk({ id: 'exif-remover', slug: 'exif-remover', name: 'EXIF Metadata Remover', shortDesc: 'Strip GPS coordinates, camera serials, and EXIF tags from photos by re-encoding cleanly via Canvas.', category: 'security', keywords: ['remove exif', 'strip metadata', 'gps', 'privacy'], acceptsFiles: true, maxRecommendedSizeMB: 25, popular: true, recent: true, related: ['image-metadata-viewer', 'image-compressor', 'pdf-metadata-viewer', 'file-hash-calculator'] }),
+  mk({ id: 'secure-random-number', slug: 'secure-random-number', name: 'Secure Random Number Generator', shortDesc: 'Draw unbiased cryptographically secure integers via crypto.getRandomValues() rejection sampling.', category: 'security', keywords: ['csprng', 'secure random', 'entropy', 'crypto'], recent: true, related: ['random-number-generator', 'random-token-generator', 'uuid-generator', 'password-generator'] }),
+
+  // ========== LOCAL TEXT ANALYSIS (6; honest deterministic tools — NOT LLMs or paid AI) ==========
+  mk({ id: 'local-text-summarizer', slug: 'local-text-summarizer', name: 'Local Extractive Text Summarizer', shortDesc: 'Rank and extract key sentences deterministically by term frequency & position (no LLM / no paid AI).', category: 'ai-local', keywords: ['summarizer', 'extractive', 'local', 'sentences'], popular: true, recent: true, related: ['keyword-extractor', 'readability-analyzer', 'text-statistics-analyzer', 'word-counter'] }),
+  mk({ id: 'local-text-classifier', slug: 'local-text-classifier', name: 'Local Topic Classifier (Rule-Based)', shortDesc: 'Categorize pasted text across common topics using transparent keyword rules (no external AI).', category: 'ai-local', keywords: ['classify', 'topic', 'rule based', 'local'], recent: true, related: ['sentiment-analyzer', 'keyword-extractor', 'local-text-summarizer', 'text-statistics-analyzer'] }),
+  mk({ id: 'readability-analyzer', slug: 'readability-analyzer', name: 'Text Readability Analyzer', shortDesc: 'Calculate Flesch Reading Ease, Flesch-Kincaid Grade Level, syllable counts, and sentence averages.', category: 'ai-local', keywords: ['readability', 'flesch', 'grade level', 'writing'], popular: true, recent: true, related: ['text-statistics-analyzer', 'essay-word-counter', 'keyword-density-checker', 'word-counter'] }),
+  mk({ id: 'sentiment-analyzer', slug: 'sentiment-analyzer', name: 'Rule-Based Sentiment Analyzer', shortDesc: 'Score text polarity using a transparent open lexicon word list (not a neural AI model).', category: 'ai-local', keywords: ['sentiment', 'polarity', 'lexicon', 'positive', 'negative'], recent: true, related: ['local-text-classifier', 'keyword-extractor', 'readability-analyzer', 'text-statistics-analyzer'] }),
+  mk({ id: 'keyword-extractor', slug: 'keyword-extractor', name: 'Keyword Extractor', shortDesc: 'Extract top single terms and bigrams locally after filtering standard English stop words.', category: 'ai-local', keywords: ['keywords', 'extract', 'frequency', 'seo'], recent: true, related: ['keyword-density-checker', 'local-text-summarizer', 'readability-analyzer', 'text-statistics-analyzer'] }),
+  mk({ id: 'text-statistics-analyzer', slug: 'text-statistics-analyzer', name: 'Text Statistics Analyzer', shortDesc: 'Detailed lexical report: unique words, lexical diversity, average lengths, top terms, and reading time.', category: 'ai-local', keywords: ['text stats', 'diversity', 'analysis', 'writing'], recent: true, related: ['word-counter', 'readability-analyzer', 'keyword-extractor', 'reading-time-calculator'] }),
+
+  // ========== OCR & SCANNING TOOLS (8; Tesseract.js Apache-2.0) ==========
+  mk({ id: 'image-to-text-ocr', slug: 'image-to-text-ocr', name: 'Image to Text (OCR)', shortDesc: 'Extract text from images locally using Tesseract.js (Apache-2.0) in a browser Web Worker.', category: 'ocr', keywords: ['ocr', 'image to text', 'tesseract', 'scan'], acceptsFiles: true, maxRecommendedSizeMB: 20, popular: true, recent: true, related: ['ocr-png', 'ocr-jpg', 'ocr-language-select', 'image-threshold-ocr'] }),
+  mk({ id: 'ocr-png', slug: 'ocr-png', name: 'OCR from PNG', shortDesc: 'Run local optical character recognition on screenshots and PNG scans with zero uploads.', category: 'ocr', keywords: ['ocr png', 'screenshot text', 'extract'], acceptsFiles: true, maxRecommendedSizeMB: 20, recent: true, related: ['image-to-text-ocr', 'ocr-jpg', 'ocr-pdf-pages', 'text-cleaner'] }),
+  mk({ id: 'ocr-jpg', slug: 'ocr-jpg', name: 'OCR from JPG', shortDesc: 'Recognize printed text from JPG photographs of receipts, notes, and pages locally.', category: 'ocr', keywords: ['ocr jpg', 'photo to text', 'receipt'], acceptsFiles: true, maxRecommendedSizeMB: 20, recent: true, related: ['image-to-text-ocr', 'document-deskew', 'image-threshold-ocr', 'ocr-png'] }),
+  mk({ id: 'ocr-pdf-pages', slug: 'ocr-pdf-pages', name: 'OCR from Scanned PDF Pages', shortDesc: 'Render selected pages of a scanned PDF via PDF.js and recognize text locally with Tesseract.js.', category: 'ocr', keywords: ['ocr pdf', 'scanned pdf', 'extract text'], acceptsFiles: true, maxRecommendedSizeMB: 35, popular: true, recent: true, related: ['pdf-to-text', 'image-to-text-ocr', 'ocr-language-select', 'text-extractor'] }),
+  mk({ id: 'ocr-language-select', slug: 'ocr-language-select', name: 'Multilingual OCR Scanner', shortDesc: 'Choose English, Arabic, French, Spanish, German, or other open-source language packs on demand.', category: 'ocr', keywords: ['ocr arabic', 'multilingual', 'languages', 'tesseract'], acceptsFiles: true, maxRecommendedSizeMB: 20, recent: true, related: ['image-to-text-ocr', 'ocr-pdf-pages', 'scanned-image-ocr', 'image-threshold-ocr'] }),
+  mk({ id: 'scanned-image-ocr', slug: 'scanned-image-ocr', name: 'Scanned Image Text Extractor', shortDesc: 'Apply optional grayscale + contrast boost before local OCR for cleaner document extraction.', category: 'ocr', keywords: ['scanned', 'enhance', 'ocr', 'extract'], acceptsFiles: true, maxRecommendedSizeMB: 20, recent: true, related: ['image-threshold-ocr', 'document-deskew', 'image-to-text-ocr', 'ocr-jpg'] }),
+  mk({ id: 'document-deskew', slug: 'document-deskew', name: 'Document Image Deskew Tool', shortDesc: 'Straighten tilted photographed documents manually with live grid guides and download PNG/JPG.', category: 'ocr', keywords: ['deskew', 'straighten', 'scan', 'rotate'], acceptsFiles: true, maxRecommendedSizeMB: 20, recent: true, related: ['image-threshold-ocr', 'scanned-image-ocr', 'image-rotator', 'image-cropper'] }),
+  mk({ id: 'image-threshold-ocr', slug: 'image-threshold-ocr', name: 'Document Threshold & Clean Tool', shortDesc: 'Convert gray shadowed scans into crisp black-and-white images ready for printing or OCR.', category: 'ocr', keywords: ['threshold', 'binarize', 'clean scan', 'bw'], acceptsFiles: true, maxRecommendedSizeMB: 20, recent: true, related: ['document-deskew', 'scanned-image-ocr', 'image-to-text-ocr', 'grayscale-pdf'] }),
+];

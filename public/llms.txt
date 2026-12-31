@@ -1,0 +1,56 @@
+# ToolsLibrary
+
+> ToolsLibrary is a free, zero-budget, open-source digital tools platform offering 484 browser-native utilities across 34 categories. Every file and text input is processed locally on the user's device without server uploads, mandatory accounts, or paid APIs.
+
+## Key Pages
+
+- [Homepage](/): Search tools and browse all 34 categories directly.
+- [All 484 Tools Directory](/tools): Complete searchable index of every published utility.
+- [Local Workspace](/workspace): Private browser-local favorites, history, and notes.
+- [Practical Guides](/guides): Editorial documentation covering privacy, formats, security, and browser limits.
+- [Open-Source Licenses](/licenses): Dependency license ledger (MIT, Apache-2.0, BSD, ISC).
+- [Sitemap](/sitemap.xml): Full index of 532 URLs.
+
+## Categories (34)
+
+- [PDF Tools](/category/pdf) (30 tools): Merge, split, compress, sign, edit, redact, crop, compare, rotate, watermark, and inspect PDF documents locally using pdf-lib and PDF.js.
+- [Office Tools](/category/office) (18 tools): Create, view, and convert Word (.docx), PowerPoint (.pptx), Excel (.xlsx/.csv), invoices, and resumes locally.
+- [Image Tools](/category/image) (16 tools): Compress, resize, crop, convert, watermark, inspect EXIF metadata, and generate favicon bundles via HTML5 Canvas.
+- [Text Tools](/category/text) (18 tools): Count words and characters, convert casing, clean whitespace, compare diffs, generate slugs, and extract local file text.
+- [Developer Tools](/category/developer) (19 tools): Format and validate JSON, XML, HTML, CSS, and JS, encode Base64/URLs, hash with Web Crypto, generate passwords and QR codes.
+- [Calculators & Converters](/category/calculator) (18 tools): Accurate financial, date, health, percentage, and unit calculators including a manual-rate currency converter with zero external APIs.
+- [Video Tools](/category/video) (12 tools): Trim, compress, resize, crop, convert to GIF, extract audio or frames, mute, rotate, and inspect video metadata locally.
+- [Audio Tools](/category/audio) (10 tools): Cut, merge, convert to WAV, record, adjust volume or speed, inspect metadata, plot waveforms, and detect silence locally.
+- [SEO Tools](/category/seo) (15 tools): Generate meta tags, templates, sitemaps, robots.txt, schema JSON-LD, Open Graph, Twitter cards, UTM links, and analyze HTML headings.
+- [QR & Barcode Tools](/category/qr) (11 tools): Generate URL, Wi-Fi, WhatsApp, email, phone, contact, location, and batch QR codes plus barcodes, and scan codes locally.
+- [File Converters](/category/converters) (12 tools): Convert between CSV, JSON, XML, YAML, Markdown, HTML, plain text, VTT, and SRT subtitle formats entirely in your browser.
+- [Social Media Tools](/category/social) (11 tools): Preview Instagram posts and YouTube thumbnails, check dimensions, count bios and titles, organize hashtags, and plan posts locally.
+- [Design & Color Tools](/category/design) (12 tools): Convert HSL and CMYK, build palettes and CSS gradients, verify WCAG contrast ratios, and generate box shadows, borders, buttons, and glass CSS.
+- [Security & Privacy Tools](/category/security) (8 tools): Check password strength, generate SHA-256/384/512 and file checksums, create secure tokens and random numbers, and strip image EXIF data.
+- [Web & Network Tools](/category/network) (12 tools): Calculate IPv4 subnets and CIDR ranges, format IPv6 addresses, parse URLs and User-Agents, build HTTP headers, and browse protocol references.
+- [Local Text Analysis](/category/ai-local) (6 tools): Deterministic, rule-based and statistical browser text tools: extractive summarization, classification, readability, sentiment, keywords, and stats.
+- [OCR & Scanning Tools](/category/ocr) (8 tools): Extract text from PNG, JPG, scanned photos, and PDF pages locally via Web Worker with language selection, deskew, and thresholding.
+- [Date & Time Tools](/category/datetime) (9 tools): Convert time zones, check world clocks, run countdowns and stopwatches, count working days, format dates, and inspect ISO weeks or leap years.
+- [Productivity Tools](/category/productivity) (13 tools): Local to-do lists, Pomodoro and focus timers, habit tracker, daily planner, notes organizer, pickers, checklists, agendas, and typing speed test.
+- [Business & Finance Tools](/category/finance) (11 tools): Transparent calculators for profit, ROI, break-even, budgets, expenses, cash flow, salary, commission, revenue, investment return, and markup.
+- [Education & Student Tools](/category/education) (11 tools): GPA and grade calculators, study timer, flashcards, citation formatter, essay counter, exam countdown, schedules, formula sheet, and scientific calc.
+- [Engineering & Construction](/category/engineering) (20 tools): Estimate concrete, mix ratios, cement, sand, aggregate, rebar, steel, bricks, blocks, plaster, paint, tiles, excavation, slopes, pipes, and tanks.
+- [Travel & Everyday Tools](/category/travel) (12 tools): Plan travel budgets, fuel costs, split trip or restaurant bills, manage packing checklists, check luggage weight, tips, distances, and countdowns.
+- [Generators & Utilities](/category/generators) (11 tools): Generate random numbers, names, fictional dummy data, test emails, addresses, sample CSV/JSON, barcode labels, checklists, HTML boilerplate, and CSS reset.
+- [SEO & GEO Intelligence](/category/seo-geo) (13 tools): Audit metadata, preview Google and social cards, validate JSON-LD, check canonicals, and score drafts for clear AI-search readiness.
+- [Website Performance & Testing](/category/performance) (17 tools): Minify HTML/CSS/JS, estimate page weight and download times, evaluate Core Web Vitals thresholds, test responsive layouts, and check browser APIs.
+- [Accessibility Tools](/category/accessibility) (12 tools): Build WCAG-safe palettes, check fonts, alt text, buttons, forms, headings, link clarity, and export accessibility statements or audit reports.
+- [Data & Analytics Tools](/category/data-analytics) (20 tools): View, clean, validate, filter, sort, sample, diff, and profile CSV/JSON datasets locally plus generate crisp vector SVG charts.
+- [Email & Marketing Tools](/category/email-marketing) (16 tools): Design email signatures, HTML newsletters, bulletproof CTA buttons, mailto links, subject/spam checkers, UTM plans, and ROI/A-B calculators.
+- [E-Commerce Tools](/category/ecommerce) (16 tools): Model product profits, margins, markups, shipping DIM weight, sales tax, marketplace fees, bundles, ROAS, CAC, AOV, inventory, and reorder points.
+- [Data Privacy & Compliance](/category/privacy-compliance) (12 tools): Generate editable privacy, cookie, notice, and terms templates (not legal advice), maintain RoPA inventories, checklists, and inspect local files.
+- [Content & Publishing Tools](/category/content-publishing) (18 tools): Plan outlines, briefs, editorial calendars, write live Markdown, sanitize HTML previews, build TOCs/FAQs/RSS feeds, and check duplicate drafts.
+- [3D & Technical Tools](/category/three-d-technical) (19 tools): Solve 3D solid volumes, surface areas, triangles, angles, trig, coordinates, vectors, bounding boxes, printing time/cost, and parse real .stl files.
+- [Templates & Documents](/category/templates) (18 tools): Draft resumes, cover letters, invoices, quotes, POs, proposals, reports, timesheets, budgets, and checklists—export .txt, .md, .csv, or .docx.
+
+## Honest Boundaries
+
+- Zero paid APIs, zero external AI/LLM APIs, zero subscriptions.
+- No remote Lighthouse crawls, live DNS/WHOIS/FX feeds, or SMTP email probes.
+- Legal, privacy, and contract templates are informational drafts, not legal advice.
+- LGPL/GPL-only media binaries (e.g., FFmpeg, lamejs MP3) are intentionally excluded.
